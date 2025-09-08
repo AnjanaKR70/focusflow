@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusFlow - Study Timer</title>
+  <link rel="stylesheet" href="focus.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <h1>⏳ FocusFlow</h1>
+
+    <!-- Timer -->
+    <div id="timer">25:00</div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="startBtn">Start</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+      <button id="viewHistoryBtn">View History</button>
+    </div>
+
+    <!-- Custom Settings -->
+    <div class="settings">
+      <label>
+        Focus (minutes):
+        <input type="number" id="focusInput" value="25" min="1" max="120">
+      </label>
+      <label>
+        Break (minutes):
+        <input type="number" id="breakInput" value="5" min="1" max="30">
+      </label>
+      <button id="applySettingsBtn">Apply</button>
+    </div>
+
+    <!-- Status & Motivation -->
+    <p id="status">Ready to focus!</p>
+    <p id="motivation" class="motivation"></p>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+      <h2>📊 Progress Dashboard</h2>
+
+      <!-- Progress Bars -->
+      <div class="goal">
+        <span id="dailyGoalText">Daily Goal: 0/3 sessions</span>
+        <div class="progress-bar">
+          <div id="dailyGoalFill" class="fill"></div>
+        </div>
+      </div>
+
+      <div class="goal">
+        <span id="weeklyGoalText">Weekly Goal: 0/5 sessions</span>
+        <div class="progress-bar">
+          <div id="weeklyGoalFill" class="fill"></div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <canvas id="progressChart" width="400" height="200"></canvas>
+    </div>
+  </div>
+
+  <script src="flow.js"></script>
+</body>
+</html>
